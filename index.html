@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#141a2e;--soft:#535a6e;--line:#dde0e8;--blue:#2740d6;--tint:#f1f3fa}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10162b;--ink:#eef0f8;--soft:#adb4ca;--line:#2a3250;--blue:#9aabff;--tint:#171e38}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10162b;--ink:#eef0f8;--soft:#adb4ca;--line:#2a3250;--blue:#9aabff;--tint:#171e38}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10162b;--ink:#eef0f8;--soft:#adb4ca;--line:#2a3250;--blue:#9aabff;--tint:#171e38}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:1.06rem/1.65 'Source Serif 4',Georgia,serif}
 h1,h2,h3,nav,.links,button,figcaption{font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -39,9 +40,10 @@ footer{padding-top:24px;padding-bottom:48px}
 .cmp i::after{content:'\2194';position:absolute;top:50%;left:50%;translate:-50% -50%;width:40px;height:40px;border-radius:50%;background:#fff;color:#141a2e;font:700 20px/40px sans-serif;text-align:center}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .cmp:focus-within{outline:3px solid var(--blue)}
+#mode{margin-right:auto;background:none;color:var(--ink);border:0;padding:0;font-size:1.5rem;line-height:1}
 @media(max-width:760px){header,article{grid-template-columns:1fr;gap:24px}header img{max-width:220px;grid-row:1}}
 </style></head><body><div class="wrap">
-<nav><a href="#robots">Builds</a><a href="#research">Research</a><a target="_blank" rel="noopener" href="mailto:wanghelen26@gmail.com">Contact</a></nav>
+<nav><button type="button" id="mode"></button><a href="#robots">Builds</a><a href="#research">Research</a><a target="_blank" rel="noopener" href="mailto:wanghelen26@gmail.com">Contact</a></nav>
 <header><div><h1>Helen Wang</h1>
 <p>I’m a second-year MIT student studying Mechanical Engineering and Computer Science/AI. I’ve built robots from initial design through fabrication and testing, and researched vision, data collection for policy training, and embedded sensing.</p>
 <p>I’m especially interested in humanoid robots, and in bringing hardware and AI together to create real-world impact.</p><div class="links"><a target="_blank" rel="noopener" href="mailto:wanghelen26@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/helenwa/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/hlenwng/">GitHub</a></div></div>
@@ -287,6 +289,12 @@ footer{padding-top:24px;padding-bottom:48px}
 
 
 
+const r=document.documentElement,m=document.getElementById('mode'),q=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>r.dataset.theme?r.dataset.theme==='dark':q.matches;
+function icon(){m.textContent=isDark()?'\u2600\uFE0E':'\u263E\uFE0E';m.setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode')}
+try{const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch(e){}
+m.onclick=()=>{r.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}icon()};
+q.onchange=icon;icon();
 const d=document.querySelector('dialog'),body=d.querySelector('div');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=projects[b.dataset.p];
 body.innerHTML='<h2>'+p.title+'</h2>'+p.slides.map(s=>'<h3>'+s.title+'</h3><img src="'+s.img+'" alt="'+s.title+'" loading="lazy">'+s.text.split('\n').map(t=>'<p>'+t+'</p>').join('')).join('');
